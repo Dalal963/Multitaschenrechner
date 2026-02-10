@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi-Taschenrechner</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- JavaScript -->
+<script>
+function rechne(art) {
+
+    var z1 = parseFloat(document.getElementById("zahl1").value);
+    var z2 = parseFloat(document.getElementById("zahl2").value);
+    var ergebnis;
+
+    if (isNaN(z1) || isNaN(z2)) {
+        document.getElementById("ergebnis").innerHTML = "Bitte beide Zahlen eingeben!";
+        return;
+    }
+
+    if (art === 'add') {
+        ergebnis = z1 + z2;
+    } else if (art === 'sub') {
+        ergebnis = z1 - z2;
+    } else if (art === 'mul') {
+        ergebnis = z1 * z2;
+    } else if (art === 'div') {
+        if (z2 === 0) {
+            document.getElementById("ergebnis").innerHTML = "Division durch 0 nicht erlaubt!";
+            return;
+        }
+        ergebnis = z1 / z2;
+    }
+
+    document.getElementById("ergebnis").innerHTML = "Ergebnis: " + ergebnis.toFixed(2);
+}
+
+function loeschen() {
+    document.getElementById("zahl1").value = "";
+    document.getElementById("zahl2").value = "";
+    document.getElementById("ergebnis").innerHTML = "Ergebnis erscheint hier";
+}
+</script>
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            Beispiel: Funktionierender Taschenrechner
+        </div>
+
+        <div class="card-body text-center">
+            <h3 class="mb-4">Multi-Taschenrechner</h3>
+
+           
+            <div class="row mb-3">
+                <div class="col">
+                    <label>Zahl 1</label>
+                    <input type="number" id="zahl1" class="form-control">
+                </div>
+                <div class="col">
+                    <label>Zahl 2</label>
+                    <input type="number" id="zahl2" class="form-control">
+                </div>
+            </div>
+
+         
+            <div id="ergebnis" class="alert alert-secondary">
+                Ergebnis erscheint hier
+            </div>
+
+           
+            <div class="row mb-3">
+                <div class="col-6 mb-2">
+                    <button class="btn btn-success w-100" onclick="rechne('add')">+</button>
+                </div>
+                <div class="col-6 mb-2">
+                    <button class="btn btn-warning w-100" onclick="rechne('sub')">-</button>
+                </div>
+                <div class="col-6">
+                    <button class="btn btn-info w-100" onclick="rechne('mul')">×</button>
+                </div>
+                <div class="col-6">
+                    <button class="btn btn-danger w-100" onclick="rechne('div')">÷</button>
+                </div>
+            </div>
+
+          
+            <button class="btn btn-outline-dark w-100" onclick="loeschen()">Löschen</button>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>
